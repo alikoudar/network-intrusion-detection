@@ -1,0 +1,78 @@
+{
+  "overall": {
+    "logistic_regression": {
+      "accuracy": 0.9382132709605513,
+      "macro_f1": 0.7133352233937572,
+      "weighted_f1": 0.9501825213264359,
+      "detection_rate": 0.9956875166965614,
+      "false_alarm_rate": 0.09666666666666666,
+      "roc_auc_ovr_macro": 0.9981983100613281,
+      "fit_seconds": 20.16703963279724
+    },
+    "random_forest": {
+      "accuracy": 0.9981005604131673,
+      "macro_f1": 0.9825944482544146,
+      "weighted_f1": 0.9981097907387532,
+      "detection_rate": 0.9981299851162081,
+      "false_alarm_rate": 0.00176,
+      "roc_auc_ovr_macro": 0.9989924363152314,
+      "fit_seconds": 48.88504362106323
+    },
+    "xgboost": {
+      "accuracy": 0.999026733434846,
+      "macro_f1": 0.9871777925566064,
+      "weighted_f1": 0.9990330113607535,
+      "detection_rate": 0.9993512193260313,
+      "false_alarm_rate": 0.0010133333333333333,
+      "roc_auc_ovr_macro": 0.9997961089120878,
+      "fit_seconds": 33.84466600418091
+    },
+    "mlp_pytorch": {
+      "accuracy": 0.9956046026089823,
+      "macro_f1": 0.9715842176966784,
+      "weighted_f1": 0.9955875166747619,
+      "detection_rate": 0.9935885203984277,
+      "false_alarm_rate": 0.00272,
+      "roc_auc_ovr_macro": 0.9996292769716845,
+      "fit_seconds": 56.257346868515015
+    }
+  },
+  "f1_per_class": {
+    "logistic_regression": {
+      "Benign": 0.94771,
+      "DoS": 0.95793,
+      "DDoS": 0.9975,
+      "PortScan": 0.57858,
+      "BruteForce": 0.85815,
+      "WebAttack": 0.34468,
+      "Botnet": 0.30879
+    },
+    "random_forest": {
+      "Benign": 0.99847,
+      "DoS": 0.99788,
+      "DDoS": 0.9995,
+      "PortScan": 0.98299,
+      "BruteForce": 0.99781,
+      "WebAttack": 0.97946,
+      "Botnet": 0.92205
+    },
+    "xgboost": {
+      "Benign": 0.99927,
+      "DoS": 0.99921,
+      "DDoS": 0.99987,
+      "PortScan": 0.97952,
+      "BruteForce": 0.99927,
+      "WebAttack": 0.98433,
+      "Botnet": 0.94878
+    },
+    "mlp_pytorch": {
+      "Benign": 0.9964,
+      "DoS": 0.994,
+      "DDoS": 0.99942,
+      "PortScan": 0.97427,
+      "BruteForce": 0.98339,
+      "WebAttack": 0.95008,
+      "Botnet": 0.90353
+    }
+  }
+}

@@ -19,3 +19,4 @@ mlartifacts/
 .env
 kaggle.json
 data/
+mlflow.db

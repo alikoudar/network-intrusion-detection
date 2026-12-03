@@ -10,8 +10,19 @@ MODELS_DIR = ROOT / "models"
 REPORTS_DIR = ROOT / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
 DOCS_ASSETS = ROOT / "docs" / "assets"
-MLFLOW_URI = f"file://{ROOT / 'mlruns'}"
+MLFLOW_URI = f"sqlite:///{ROOT / 'mlflow.db'}"
+MLFLOW_ARTIFACTS = ROOT / "mlartifacts"
 MLFLOW_EXPERIMENT = "cicids2017-multiclass"
+
+
+def setup_mlflow():
+    """Point MLflow at the local SQLite store and create the experiment once."""
+    import mlflow
+
+    mlflow.set_tracking_uri(MLFLOW_URI)
+    if mlflow.get_experiment_by_name(MLFLOW_EXPERIMENT) is None:
+        mlflow.create_experiment(MLFLOW_EXPERIMENT, artifact_location=MLFLOW_ARTIFACTS.as_uri())
+    mlflow.set_experiment(MLFLOW_EXPERIMENT)
 
 KAGGLE_DATASET = "dhoogla/cicids2017"
 SEED = 42
