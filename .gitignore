@@ -18,3 +18,4 @@ mlartifacts/
 # Secrets
 .env
 kaggle.json
+data/

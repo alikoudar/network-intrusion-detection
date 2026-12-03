@@ -1,0 +1,25 @@
+{
+  "raw_rows": 2313810,
+  "cleaning": {
+    "rows_in": 2313810,
+    "dropped_nan_inf": 0,
+    "dropped_duplicates": 82004,
+    "dropped_rare_classes": 47,
+    "rows_out": 2231759
+  },
+  "sampled_rows": 424687,
+  "splits": {
+    "train": 297280,
+    "val": 63703,
+    "test": 63704
+  },
+  "class_counts_sampled": {
+    "Benign": 250000,
+    "DoS": 80001,
+    "DDoS": 80000,
+    "BruteForce": 9150,
+    "WebAttack": 2143,
+    "PortScan": 1956,
+    "Botnet": 1437
+  }
+}
