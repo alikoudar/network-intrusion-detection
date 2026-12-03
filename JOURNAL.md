@@ -86,3 +86,14 @@ Written as I went, so some early ideas turned out to be wrong; I left them in.
   another network (the honest test of generalisation).
 - Per-host time-window features (number of connections per minute, regularity of beacons).
 - Drop `Init Fwd/Bwd Win Bytes` and see how much the score depends on them.
+
+### Hosting — the demo was invisible from Cameroon
+- Published the demo on GitHub Pages. It worked from abroad, but **not from Yaoundé**, neither on
+  mobile 4G nor on the office Wi-Fi. github.com itself opened fine; another site hosted on GitHub
+  Pages with its own domain did not, so the problem was reaching GitHub Pages' servers, not the domain.
+- I did not try to find out who blocks it. Practical fix: the demo is now hosted on my own
+  hosting (`alikoudar.nurustudios.com`), GitHub Pages stays as a mirror.
+- Same lesson for dependencies: the page loaded ONNX Runtime and the fonts from public CDNs. I now
+  ship them with the page (`docs/assets/vendor/`). Tested with every external request blocked.
+- ❌ The full `ort.min.js` bundle tried to load a WebGPU variant file I hadn't copied. ✅ Switched to
+  `ort.wasm.min.js`, the WebAssembly-only build, which is all the demo needs.

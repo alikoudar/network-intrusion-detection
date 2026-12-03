@@ -2,8 +2,9 @@
 
 🇬🇧 [English version](README.md)
 
-**▶ Démo en ligne : [alikoudar.github.io/network-intrusion-detection](https://alikoudar.github.io/network-intrusion-detection/)**
-(les modèles tournent dans votre navigateur, rien n'est envoyé à un serveur)
+**▶ Démo en ligne : [alikoudar.nurustudios.com/demos/intrusion](https://alikoudar.nurustudios.com/demos/intrusion/)**
+(miroir : [alikoudar.github.io/network-intrusion-detection](https://alikoudar.github.io/network-intrusion-detection/))
+— les modèles tournent dans votre navigateur, rien n'est envoyé à un serveur.
 
 Un modèle de machine learning qui regarde les statistiques d'un flux réseau (durée, taille des
 paquets, délais, drapeaux TCP…) et dit s'il s'agit de trafic normal ou de l'une de six familles

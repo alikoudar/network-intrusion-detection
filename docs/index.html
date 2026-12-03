@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Network Intrusion Detection · live demo · Ali Koudar Mahamat</title>
 <meta name="description" content="Network intrusion detection model trained on CIC-IDS2017, running entirely in your browser with ONNX Runtime Web.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* fonts are self-hosted so the page depends on no third-party service */
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(assets/vendor/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(assets/vendor/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(assets/vendor/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/vendor/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(assets/vendor/fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/vendor/fonts/inter-latin-600-normal.woff2) format("woff2")}
 :root{
   --bg:#0a0e13;--panel:#0f151c;--panel2:#121a23;--line:#1e2a36;--text:#c9d4df;--muted:#6b7c8f;--dim:#435263;
   --accent:#2dd4bf;--accent-d:#0f766e;--warn:#fbbf24;--bad:#f87171;--ok:#4ade80;
@@ -224,7 +228,7 @@ footer{padding:40px 0 50px;color:var(--dim);font-family:var(--mono);font-size:12
 <footer><div class="wrap">Ali Koudar Mahamat · <span data-i="foot"></span> · <a href="https://github.com/alikoudar">github.com/alikoudar</a></div></footer>
 <div class="loading" id="loading">loading models…</div>
 
-<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.js"></script>
+<script src="assets/vendor/ort.wasm.min.js"></script>
 <script>
 const T={
 en:{title:"Network intrusion detection",
@@ -292,7 +296,7 @@ const F=n=>META.features.indexOf(n);
 
 async function init(){
   ort.env.wasm.numThreads=1;
-  ort.env.wasm.wasmPaths="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
+  ort.env.wasm.wasmPaths=new URL("assets/vendor/",location.href).href;
   [META,FLOWS]=await Promise.all([fetch("assets/meta.json").then(r=>r.json()),fetch("assets/flows.json").then(r=>r.json())]);
   S.xgb=await ort.InferenceSession.create("assets/xgboost.onnx",{executionProviders:["wasm"]});
   S.mlp=await ort.InferenceSession.create("assets/mlp.onnx",{executionProviders:["wasm"]});
