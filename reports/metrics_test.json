@@ -20,12 +20,12 @@
       "roc_auc_ovr_macro": 0.9999642570940063
     },
     "mlp_pytorch": {
-      "accuracy": 0.9958244380258696,
-      "macro_f1": 0.9693960658878408,
-      "weighted_f1": 0.9957925902948366,
-      "detection_rate": 0.9936266839674847,
-      "false_alarm_rate": 0.002293272179408549,
-      "roc_auc_ovr_macro": 0.999576913107445
+      "accuracy": 0.995651764410398,
+      "macro_f1": 0.969413459875941,
+      "weighted_f1": 0.995625744020788,
+      "detection_rate": 0.9934358661221997,
+      "false_alarm_rate": 0.002479933868430175,
+      "roc_auc_ovr_macro": 0.9992879853076493
     }
   },
   "per_class": {

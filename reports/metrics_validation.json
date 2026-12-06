@@ -7,7 +7,7 @@
       "detection_rate": 0.9956875166965614,
       "false_alarm_rate": 0.09666666666666666,
       "roc_auc_ovr_macro": 0.9981983100613281,
-      "fit_seconds": 19.91078281402588
+      "fit_seconds": 21.231786012649536
     },
     "random_forest": {
       "accuracy": 0.9981005604131673,
@@ -16,7 +16,7 @@
       "detection_rate": 0.9981299851162081,
       "false_alarm_rate": 0.00176,
       "roc_auc_ovr_macro": 0.9989924363152314,
-      "fit_seconds": 46.822272539138794
+      "fit_seconds": 54.28733468055725
     },
     "xgboost": {
       "accuracy": 0.999026733434846,
@@ -25,16 +25,16 @@
       "detection_rate": 0.9993512193260313,
       "false_alarm_rate": 0.0010133333333333333,
       "roc_auc_ovr_macro": 0.9997961089120878,
-      "fit_seconds": 33.78508901596069
+      "fit_seconds": 39.104259967803955
     },
     "mlp_pytorch": {
-      "accuracy": 0.9957615810872329,
-      "macro_f1": 0.9734063905975707,
-      "weighted_f1": 0.9957446971633443,
+      "accuracy": 0.995541811217682,
+      "macro_f1": 0.9705621249302082,
+      "weighted_f1": 0.9955291339935403,
       "detection_rate": 0.9937030111055986,
-      "false_alarm_rate": 0.002533333333333333,
-      "roc_auc_ovr_macro": 0.999695654268411,
-      "fit_seconds": 64.66256761550903
+      "false_alarm_rate": 0.002853333333333333,
+      "roc_auc_ovr_macro": 0.9997624379338385,
+      "fit_seconds": 66.149747133255
     }
   },
   "f1_per_class": {
@@ -66,13 +66,13 @@
       "Botnet": 0.94878
     },
     "mlp_pytorch": {
-      "Benign": 0.99654,
-      "DoS": 0.99412,
-      "DDoS": 0.99946,
-      "PortScan": 0.97931,
-      "BruteForce": 0.98301,
-      "WebAttack": 0.9536,
-      "Botnet": 0.9078
+      "Benign": 0.99638,
+      "DoS": 0.99387,
+      "DDoS": 0.9995,
+      "PortScan": 0.97124,
+      "BruteForce": 0.98339,
+      "WebAttack": 0.94603,
+      "Botnet": 0.90353
     }
   }
 }

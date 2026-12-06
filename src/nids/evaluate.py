@@ -52,7 +52,7 @@ def plot_confusion(y_true, y_pred, title: str, ax=None, normalise: bool = True):
     sns.heatmap(cm, annot=True, fmt=".3f" if normalise else "d", cmap="mako_r",
                 xticklabels=C.CLASSES, yticklabels=C.CLASSES, cbar=False, ax=ax,
                 annot_kws={"size": 8})
-    ax.set_xlabel("Predicted")
-    ax.set_ylabel("True")
+    ax.set_xlabel("Prédiction")
+    ax.set_ylabel("Vraie famille")
     ax.set_title(title)
     return ax

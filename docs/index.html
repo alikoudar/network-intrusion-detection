@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Network Intrusion Detection · live demo · Ali Koudar Mahamat</title>
-<meta name="description" content="Network intrusion detection model trained on CIC-IDS2017, running entirely in your browser with ONNX Runtime Web.">
+<title>Détection d'intrusion réseau · démo · Ali Koudar Mahamat</title>
+<meta name="description" content="Modèle de détection d'intrusion réseau entraîné sur CIC-IDS2017, exécuté entièrement dans votre navigateur.">
 <style>
 /* fonts are self-hosted so the page depends on no third-party service */
 @font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(assets/vendor/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
@@ -123,12 +123,32 @@ input[type=range]{accent-color:var(--accent);width:150px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .links a{font-family:var(--mono);font-size:13px;border:1px solid var(--line);padding:7px 12px;border-radius:7px;color:var(--text)}
 .links a:hover{border-color:var(--accent);text-decoration:none}
+.legend{margin-top:14px;padding:16px 18px;border:1px dashed #27384a;border-radius:12px;background:rgba(15,21,28,.6)}
+.legend h3{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:500;margin-bottom:10px}
+.legend .lg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.legend h4{font-size:13.5px;color:#e8eef4;font-weight:600;margin-bottom:4px}
+.legend p,.legend li{font-size:13.5px;color:#9fb0c1}.legend ul{padding-left:16px}.legend li{margin:3px 0}
+.legend code,.gl code{font-family:var(--mono);font-size:12px;color:#aebdcc;background:#18222c;padding:1px 5px;border-radius:4px}
+.anat{font-family:var(--mono);font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0 10px;overflow-x:auto;white-space:nowrap}
+.anat span{border-bottom:2px solid;padding-bottom:1px;margin-right:6px}
+.anat sup{font-size:10px;color:var(--accent);margin-left:1px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.stepc{padding:16px}.stepc .n{font-family:var(--mono);color:var(--accent);font-size:12.5px}
+.stepc h3{font-size:15px;color:#e8eef4;margin:4px 0 6px;font-weight:600}.stepc p{font-size:13.8px;color:#9fb0c1}
+.fams{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.fam{padding:12px 14px;border-left:3px solid}.fam b{font-family:var(--mono);font-size:13px}.fam p{font-size:13px;color:#9fb0c1;margin-top:3px}
+.stat .h{font-size:12px;color:var(--dim);margin-top:6px;line-height:1.4}
+.gl{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 26px;margin-top:12px}
+.gl div{font-size:14px;color:#9fb0c1;padding:8px 0;border-bottom:1px solid var(--line)}.gl b{color:#e8eef4;font-weight:600}
+.sl label small{display:block;font-family:var(--sans);color:var(--dim);font-size:11.5px;white-space:normal}
+.why .n .fr{display:block;font-family:var(--sans);color:var(--dim);font-size:11.5px}
 footer{padding:40px 0 50px;color:var(--dim);font-family:var(--mono);font-size:12.5px}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .reveal.on{opacity:1;transform:none}
 .loading{position:fixed;inset:auto 18px 18px auto;z-index:20;background:var(--panel);border:1px solid var(--line);padding:10px 14px;border-radius:8px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 @media (max-width:520px){.dots{display:none}.path{font-size:12px}.bar .wrap{gap:8px}}
 @media (max-width:900px){
+  .legend .lg,.steps,.gl{grid-template-columns:1fr}.fams{grid-template-columns:1fr 1fr}
   .stats{grid-template-columns:repeat(2,1fr)}.grid,.craft,.cols{grid-template-columns:1fr}
   .log{border-right:0;border-bottom:1px solid var(--line);height:340px}.insp{height:auto}
   .sliders{border-right:0;border-bottom:1px solid var(--line)}
@@ -152,16 +172,34 @@ footer{padding:40px 0 50px;color:var(--dim);font-family:var(--mono);font-size:12
   <h1><span>&gt;</span> <span data-i="title" style="color:inherit">Network intrusion detection</span></h1>
   <p class="lead" data-i="lead"></p>
   <div class="stats">
-    <div class="stat"><div class="v" id="s-f1">–</div><div class="k" data-i="s_f1"></div></div>
-    <div class="stat"><div class="v" id="s-dr">–</div><div class="k" data-i="s_dr"></div></div>
-    <div class="stat"><div class="v" id="s-far">–</div><div class="k" data-i="s_far"></div></div>
-    <div class="stat"><div class="v" id="s-n">–</div><div class="k" data-i="s_n"></div></div>
+    <div class="stat"><div class="v" id="s-f1">–</div><div class="k" data-i="s_f1"></div><div class="h" data-i="s_f1_h"></div></div>
+    <div class="stat"><div class="v" id="s-dr">–</div><div class="k" data-i="s_dr"></div><div class="h" data-i="s_dr_h"></div></div>
+    <div class="stat"><div class="v" id="s-far">–</div><div class="k" data-i="s_far"></div><div class="h" data-i="s_far_h"></div></div>
+    <div class="stat"><div class="v" id="s-n">–</div><div class="k" data-i="s_n"></div><div class="h" data-i="s_n_h"></div></div>
   </div>
   <p class="note" data-i="s_note"></p>
 </div></header>
 
 <section class="reveal"><div class="wrap">
-  <div class="h2">01 · live</div>
+  <div class="h2">00 · contexte</div>
+  <h2 data-i="ctx_t"></h2>
+  <p class="sub" data-i="ctx_s"></p>
+  <div class="cols">
+    <div class="panel card"><h3 data-i="pb_t"></h3><p data-i="pb"></p></div>
+    <div class="panel card"><h3 data-i="idea_t"></h3><p data-i="idea"></p></div>
+  </div>
+  <div class="steps">
+    <div class="panel stepc"><div class="n">1</div><h3 data-i="st1_t"></h3><p data-i="st1"></p></div>
+    <div class="panel stepc"><div class="n">2</div><h3 data-i="st2_t"></h3><p data-i="st2"></p></div>
+    <div class="panel stepc"><div class="n">3</div><h3 data-i="st3_t"></h3><p data-i="st3"></p></div>
+    <div class="panel stepc"><div class="n">4</div><h3 data-i="st4_t"></h3><p data-i="st4"></p></div>
+  </div>
+  <h3 style="margin-top:22px;font-size:15px;color:#e8eef4;font-weight:600" data-i="fam_t"></h3>
+  <div class="fams" id="fams"></div>
+</div></section>
+
+<section class="reveal"><div class="wrap">
+  <div class="h2">01 · en direct</div>
   <h2 data-i="live_t"></h2>
   <p class="sub" data-i="live_s"></p>
   <div class="panel">
@@ -169,7 +207,7 @@ footer{padding:40px 0 50px;color:var(--dim);font-family:var(--mono);font-size:12
       <button class="btn primary" id="play">▶ start</button>
       <button class="btn" id="reset" data-i="reset">reset</button>
       <label class="ctl"><span data-i="model">model</span>
-        <select id="model"><option value="xgb">XGBoost (tuned)</option><option value="mlp">MLP · PyTorch</option></select></label>
+        <select id="model"><option value="xgb" data-i="m_xgb">XGBoost</option><option value="mlp" data-i="m_mlp">MLP · PyTorch</option></select></label>
       <label class="ctl"><span data-i="thr">alert threshold</span>
         <input type="range" id="thr" min="0.01" max="0.999" step="0.001" value="0.5"><span class="thr" id="thrv">0.50</span></label>
       <label class="ctl"><span data-i="speed">speed</span>
@@ -187,10 +225,19 @@ footer{padding:40px 0 50px;color:var(--dim);font-family:var(--mono);font-size:12
       <div><div class="v" id="c-ms">–</div><div class="k" data-i="c_ms"></div></div>
     </div>
   </div>
+  <div class="legend">
+    <h3 data-i="lg_t"></h3>
+    <div class="anat"><span style="border-color:#435263">10:42:07.31<sup>1</sup></span><span style="border-color:#6b7c8f">#0012<sup>2</sup></span><span style="border-color:#8597a9">TCP<sup>3</sup></span><span style="border-color:#8597a9">dur 5.21s · fwd 3 pkts · win 29200<sup>4</sup></span><span style="border-color:var(--bad)">ALERTE<sup>5</sup></span><span style="border-color:#f472b6;color:#f472b6">WebAttack<sup>6</sup></span><span style="border-color:#8597a9">99.2%<sup>7</sup></span><span style="border-color:var(--ok);color:var(--ok)">✓<sup>8</sup></span></div>
+    <div class="lg">
+      <div><h4 data-i="lg1_t"></h4><ul data-i="lg1"></ul></div>
+      <div><h4 data-i="lg2_t"></h4><ul data-i="lg2"></ul></div>
+      <div><h4 data-i="lg3_t"></h4><ul data-i="lg3"></ul></div>
+    </div>
+  </div>
 </div></section>
 
 <section class="reveal"><div class="wrap">
-  <div class="h2">02 · what-if</div>
+  <div class="h2">02 · et si… ?</div>
   <h2 data-i="craft_t"></h2>
   <p class="sub" data-i="craft_s"></p>
   <div class="panel craft">
@@ -208,10 +255,24 @@ footer{padding:40px 0 50px;color:var(--dim);font-family:var(--mono);font-size:12
       <div class="bars" id="cbars"></div>
     </div>
   </div>
+  <div class="legend">
+    <h3 data-i="lgc_t"></h3>
+    <div class="lg">
+      <div><h4 data-i="lgc1_t"></h4><p data-i="lgc1"></p></div>
+      <div><h4 data-i="lgc2_t"></h4><p data-i="lgc2"></p></div>
+      <div><h4 data-i="lgc3_t"></h4><p data-i="lgc3"></p></div>
+    </div>
+  </div>
 </div></section>
 
 <section class="reveal"><div class="wrap">
-  <div class="h2">03 · notes</div>
+  <div class="h2">03 · lexique</div>
+  <h2 data-i="gl_t"></h2>
+  <div class="gl" id="gl"></div>
+</div></section>
+
+<section class="reveal"><div class="wrap">
+  <div class="h2">04 · notes</div>
   <h2 data-i="about_t"></h2>
   <div class="cols">
     <div class="panel card"><h3 data-i="how_t"></h3><ul data-i="how" data-html></ul></div>
@@ -226,50 +287,96 @@ footer{padding:40px 0 50px;color:var(--dim);font-family:var(--mono);font-size:12
 </div></section>
 
 <footer><div class="wrap">Ali Koudar Mahamat · <span data-i="foot"></span> · <a href="https://github.com/alikoudar">github.com/alikoudar</a></div></footer>
-<div class="loading" id="loading">loading models…</div>
+<div class="loading" id="loading">chargement des modèles…</div>
 
 <script src="assets/vendor/ort.wasm.min.js"></script>
 <script>
 const T={
-en:{title:"Network intrusion detection",
-lead:"A model that reads network flow statistics and tells normal traffic from six families of attacks. It was trained on the public CIC-IDS2017 dataset and runs entirely in your browser: nothing is sent to a server.",
-s_f1:"macro-F1 on the test set",s_dr:"attacks detected",s_far:"false alarms on normal traffic",s_n:"test flows, never seen in training",
-s_note:"These numbers come from one lab network recorded in 2017. They are not what you should expect on a different network. See the notes below.",
-live_t:"Replay real traffic",live_s:"These are real flows from the test set. Press start, then click any line to see what the model saw and why it decided. Move the alert threshold to trade missed attacks against false alarms. Note: the replay has 60 flows per family, so you will see far more attacks than on a real network, where most traffic is normal.",
-reset:"reset",model:"model",thr:"alert threshold",speed:"speed",
-log_empty:"$ waiting… press ▶ start",insp_empty:"Click a flow in the list to inspect it.",
-c_n:"flows analysed",c_a:"alerts raised",c_acc:"correct",c_e:"mistakes",c_ms:"avg. inference",
-true_l:"true label",orig:"original label",pred:"prediction",probas:"probabilities",why:"why (top SHAP contributions)",
-why_mlp:"Explanations are computed for XGBoost only. Switch the model to see them.",
-vals:"a few raw values",alert:"ALERT",pass:"pass",
-craft_t:"Build your own flow",craft_s:"Start from a real flow, then move the 8 features the model relies on most. The prediction updates live. Try a PortScan and increase its duration or its number of packets.",
-start_from:"start from a real",another:"another one",craft_pred:"prediction",base_was:"original flow was",
-about_t:"How it was built, and what it can't do",how_t:"How",lim_t:"Limits (honestly)",
-how:["2.3 M flows from CIC-IDS2017, de-duplicated (82k duplicates removed), 15 labels grouped into 7 families.","4 models compared: logistic regression, random forest, XGBoost, PyTorch MLP. XGBoost wins (the MLP is about 1.7 points behind).","Tuning with Optuna brought almost nothing (+0.0003 macro-F1); I kept the tuned model because it is 40 % lighter.","Exported to ONNX (100 % identical predictions) and run here with ONNX Runtime Web."],
-lim:["Recorded on one lab network in 2017. The model relies a lot on the attack tools' default TCP window sizes, which would differ elsewhere.","Random train/test split, not a split in time, so the scores are optimistic compared to real use.","Botnet is the weak point (F1 0.93): one flow alone looks like an ordinary connection.","Infiltration and Heartbleed are not covered (36 and 11 examples only)."],
-journal:"work journal ↗",foot:"Data: CIC-IDS2017, Canadian Institute for Cybersecurity",start:"▶ start",pause:"❚❚ pause",loading:"loading models…"},
 fr:{title:"Détection d'intrusion réseau",
-lead:"Un modèle qui lit les statistiques des flux réseau et distingue le trafic normal de six familles d'attaques. Il a été entraîné sur le jeu de données public CIC-IDS2017 et tourne entièrement dans votre navigateur : rien n'est envoyé à un serveur.",
-s_f1:"macro-F1 sur le jeu de test",s_dr:"attaques détectées",s_far:"fausses alertes sur le trafic normal",s_n:"flux de test, jamais vus à l'entraînement",
-s_note:"Ces chiffres viennent d'un seul réseau de laboratoire enregistré en 2017. Ce n'est pas ce qu'il faut attendre sur un autre réseau. Voir les notes plus bas.",
-live_t:"Rejouer du vrai trafic",live_s:"Ce sont de vrais flux du jeu de test. Lancez la lecture, puis cliquez sur une ligne pour voir ce que le modèle a vu et pourquoi il a décidé ainsi. Déplacez le seuil d'alerte pour arbitrer entre attaques manquées et fausses alertes. À noter : la lecture contient 60 flux par famille, vous verrez donc beaucoup plus d'attaques que sur un vrai réseau, où l'essentiel du trafic est normal.",
-reset:"réinitialiser",model:"modèle",thr:"seuil d'alerte",speed:"vitesse",
-log_empty:"$ en attente… appuyez sur ▶ lancer",insp_empty:"Cliquez sur un flux de la liste pour l'inspecter.",
-c_n:"flux analysés",c_a:"alertes levées",c_acc:"corrects",c_e:"erreurs",c_ms:"inférence moy.",
-true_l:"étiquette réelle",orig:"étiquette d'origine",pred:"prédiction",probas:"probabilités",why:"pourquoi (principales contributions SHAP)",
+lead:"Un modèle qui observe les connexions réseau et reconnaît le trafic normal et six familles d'attaques, sans jamais lire le contenu des messages. Il a été entraîné sur un jeu de données public (CIC-IDS2017) et tourne entièrement dans votre navigateur : rien n'est envoyé à un serveur.",
+s_f1:"macro-F1 sur le jeu de test",s_f1_h:"Note globale de 0 à 1 (1 = parfait), calculée famille par famille puis moyennée : rater les bots compte autant que rater les DoS.",
+s_dr:"des attaques détectées",s_dr_h:"Sur 10 000 connexions malveillantes, environ 9 993 déclenchent une alerte.",
+s_far:"de fausses alertes",s_far_h:"Sur 10 000 connexions normales, environ 12 déclenchent une alerte à tort.",
+s_n:"connexions de test",s_n_h:"Jamais vues pendant l'entraînement : c'est l'« examen final » du modèle.",
+s_note:"Ces chiffres viennent d'un seul réseau de laboratoire enregistré en 2017. Ce n'est pas ce qu'il faudrait attendre tel quel sur un autre réseau (voir les limites en bas de page).",
+ctx_t:"Pourquoi ce projet ?",ctx_s:"Toute organisation connectée à Internet, et en particulier une banque ou une administration, voit passer chaque jour des millions de connexions. Quelques-unes sont des attaques. Le défi est de les repérer vite, sans noyer l'équipe de sécurité sous les fausses alertes.",
+pb_t:"Le problème",pb:"Les outils classiques reconnaissent les attaques grâce à des « signatures » : une liste d'attaques déjà connues. Ils ratent les variantes, demandent des mises à jour permanentes, et ne voient rien dans le trafic chiffré.",
+idea_t:"L'idée",idea:"Plutôt que de lire le contenu, observer le comportement de chaque connexion : combien de temps elle dure, combien de paquets partent et reviennent, leur taille, leur rythme. Une attaque a souvent une « allure » différente d'une connexion normale, et un modèle d'apprentissage automatique peut apprendre à la reconnaître.",
+st1_t:"Une connexion",st1:"Deux machines échangent des paquets : c'est un « flux ». Par exemple, votre navigateur qui charge une page web.",
+st2_t:"54 mesures",st2:"On résume ce flux par 54 chiffres : durée, nombre et taille des paquets dans chaque sens, délais entre eux, drapeaux TCP…",
+st3_t:"Le modèle",st3:"Le modèle (XGBoost, des centaines d'arbres de décision) compare ces mesures à ce qu'il a appris sur 300 000 exemples.",
+st4_t:"Le verdict",st4:"Il donne une probabilité pour chaque famille. Si la probabilité d'attaque dépasse le seuil choisi, une alerte est levée.",
+fam_t:"Les 7 familles que le modèle sait reconnaître",
+fams:{Benign:"Trafic normal : navigation, e-mails, transferts de fichiers…",DoS:"Une machine sature un serveur pour le rendre indisponible.",DDoS:"Même chose, mais depuis de nombreuses machines à la fois.",PortScan:"On « frappe à toutes les portes » d'un serveur pour trouver une entrée.",BruteForce:"On essaie des milliers de mots de passe (FTP, SSH).",WebAttack:"Injection SQL, XSS ou essais de mots de passe sur un site web.",Botnet:"Une machine infectée qui reçoit ses ordres d'un serveur pirate."},
+live_t:"Rejouer du vrai trafic",live_s:"Ce sont de vraies connexions du jeu de test. Appuyez sur ▶ lancer, puis cliquez sur une ligne pour voir ce que le modèle a vu et pourquoi il a décidé ainsi. À noter : la lecture contient 60 connexions par famille, vous verrez donc beaucoup plus d'attaques que sur un vrai réseau, où l'essentiel du trafic est normal.",
+reset:"réinitialiser",model:"modèle",thr:"seuil d'alerte",speed:"vitesse",m_xgb:"XGBoost (modèle retenu)",m_mlp:"Réseau de neurones · PyTorch",
+log_empty:"$ en attente… appuyez sur ▶ lancer",insp_empty:"Cliquez sur une connexion de la liste pour l'examiner.",
+c_n:"connexions analysées",c_a:"alertes levées",c_acc:"bonnes réponses",c_e:"erreurs",c_ms:"temps de calcul moyen",
+true_l:"vraie famille",orig:"étiquette d'origine",pred:"verdict du modèle",probas:"probabilités par famille",why:"pourquoi ? (les mesures qui ont le plus pesé)",
 why_mlp:"Les explications sont calculées pour XGBoost uniquement. Changez de modèle pour les voir.",
-vals:"quelques valeurs brutes",alert:"ALERTE",pass:"ok",
-craft_t:"Construisez votre propre flux",craft_s:"Partez d'un vrai flux, puis modifiez les 8 variables sur lesquelles le modèle s'appuie le plus. La prédiction se met à jour en direct. Essayez un PortScan et augmentez sa durée ou son nombre de paquets.",
-start_from:"partir d'un vrai flux",another:"un autre",craft_pred:"prédiction",base_was:"le flux d'origine était",
+why_note:"Vers « {c} » · barre turquoise = pousse vers ce verdict, barre grise = en éloigne.",
+score:"score d'attaque",alert:"ALERTE",pass:"ok",
+lg_t:"Comment lire ce panneau",
+lg1_t:"Une ligne = une connexion",lg1:["<b>1</b> heure d'analyse · <b>2</b> numéro de la connexion · <b>3</b> protocole (TCP ou UDP)","<b>4</b> quelques mesures : durée, nombre de paquets envoyés, taille de fenêtre TCP initiale","<b>5</b> ALERTE si le score d'attaque dépasse le seuil, sinon ok","<b>6</b> famille annoncée · <b>7</b> confiance du modèle · <b>8</b> ✓ si c'est la bonne famille, ✗ suivi de la vraie famille sinon"],
+lg2_t:"Le panneau de droite",lg2:["<b>Verdict</b> : ce que le modèle a conclu, comparé à la vérité.","<b>Score d'attaque</b> : de 0 (sûrement normal) à 1 (sûrement une attaque). C'est 1 moins la probabilité « Benign ».","<b>Probabilités</b> : la confiance du modèle pour chaque famille ; elles font 100 % au total.","<b>Pourquoi ?</b> : les mesures qui ont le plus pesé (méthode SHAP). Turquoise = a poussé vers ce verdict, gris = a poussé contre."],
+lg3_t:"Le seuil d'alerte",lg3:["C'est le réglage qu'une équipe de sécurité choisit selon ses moyens.","<b>Seuil bas</b> (vers la gauche) : on rate moins d'attaques, mais on a plus de fausses alertes.","<b>Seuil haut</b> (vers la droite) : moins de fausses alertes, mais quelques attaques passent.","Sur le test, un seuil de 0,997 donne 1 fausse alerte pour 10 000 connexions normales en détectant encore 98 % des attaques."],
+craft_t:"Construisez votre propre connexion",craft_s:"Partez d'une vraie connexion, puis modifiez les 8 mesures sur lesquelles le modèle s'appuie le plus. Le verdict se met à jour en direct.",
+start_from:"partir d'une vraie connexion",another:"une autre",craft_pred:"verdict",base_was:"la connexion d'origine était",
+lgc_t:"Comment utiliser cet outil",lgc1_t:"À quoi ça sert",lgc1:"À voir à quel point le verdict dépend de chaque mesure. C'est aussi un moyen de tester la robustesse du modèle : une petite modification suffit-elle à faire passer une attaque pour du trafic normal ?",
+lgc2_t:"Une expérience à essayer",lgc2:"Pour la plupart des familles, modifier une seule mesure ne suffit presque jamais à changer le verdict : le modèle combine plusieurs indices. Botnet est l'exception. Choisissez une connexion « Botnet » et bougez la taille moyenne des paquets retour ou la fenêtre TCP initiale : sur les 60 bots de la démo, le verdict bascule pour environ un sur trois. C'est la famille fragile du modèle.",
+lgc3_t:"Les curseurs",lgc3:"Chaque curseur couvre les valeurs observées dans 99 % des données d'entraînement, sur une échelle logarithmique (les valeurs vont de 0 à plusieurs millions). Le chiffre à droite est la valeur actuelle.",
+gl_t:"Petit lexique",
+gl:[["Flux (connexion)","Un échange entre deux machines, du premier au dernier paquet."],["Paquet","Un petit morceau de données envoyé sur le réseau. Une page web en demande des dizaines."],["Aller / retour","« Aller » : de la machine qui a ouvert la connexion vers le serveur. « Retour » : l'inverse."],["Fenêtre TCP initiale","La quantité de données qu'une machine accepte de recevoir d'un coup au début d'une connexion. Chaque système a sa valeur par défaut."],["Fausse alerte (faux positif)","Une connexion normale signalée à tort comme une attaque."],["Taux de détection","La part des vraies attaques qui déclenchent une alerte."],["Macro-F1","Note de 0 à 1 qui combine précision et détection, calculée pour chaque famille puis moyennée."],["SHAP","Une méthode qui mesure la contribution de chaque mesure à une décision du modèle."],["XGBoost","Un modèle fait de centaines d'arbres de décision construits l'un après l'autre, chacun corrigeant les erreurs du précédent."],["ONNX","Un format standard pour enregistrer un modèle, ce qui permet de l'exécuter ici dans le navigateur."]],
 about_t:"Comment il a été construit, et ses limites",how_t:"Démarche",lim_t:"Limites (en toute honnêteté)",
-how:["2,3 M de flux CIC-IDS2017, dédoublonnés (82k doublons retirés), 15 étiquettes regroupées en 7 familles.","4 modèles comparés : régression logistique, forêt aléatoire, XGBoost, MLP PyTorch. XGBoost l'emporte (le MLP est environ 1,7 point derrière).","Le réglage avec Optuna n'a presque rien apporté (+0,0003 de macro-F1) ; j'ai gardé le modèle réglé car il est 40 % plus léger.","Exporté en ONNX (prédictions 100 % identiques) et exécuté ici avec ONNX Runtime Web."],
-lim:["Enregistré sur un seul réseau de laboratoire en 2017. Le modèle s'appuie beaucoup sur les tailles de fenêtre TCP par défaut des outils d'attaque, qui seraient différentes ailleurs.","Découpage train/test aléatoire et non chronologique : les scores sont optimistes par rapport à un usage réel.","Botnet reste le point faible (F1 0,93) : un flux isolé ressemble à une connexion ordinaire.","Infiltration et Heartbleed ne sont pas couverts (seulement 36 et 11 exemples)."],
-journal:"journal de travail ↗",foot:"Données : CIC-IDS2017, Canadian Institute for Cybersecurity",start:"▶ lancer",pause:"❚❚ pause",loading:"chargement des modèles…"}};
+how:["2,3 millions de connexions CIC-IDS2017, dédoublonnées (82 000 doublons retirés), 15 étiquettes regroupées en 7 familles.","4 modèles comparés : régression logistique, forêt aléatoire, XGBoost et réseau de neurones PyTorch. XGBoost l'emporte ; la régression logistique échoue (près de 10 % de fausses alertes).","Le réglage automatique (Optuna) n'a presque rien apporté ; j'ai gardé le modèle réglé car il est 40 % plus léger.","Exporté au format ONNX (prédictions identiques à 100 %) et exécuté ici avec ONNX Runtime Web."],
+lim:["Enregistré sur un seul réseau de laboratoire en 2017. Le modèle s'appuie beaucoup sur les tailles de fenêtre TCP par défaut des outils d'attaque, qui seraient différentes ailleurs.","Découpage aléatoire et non chronologique des données : les scores sont optimistes par rapport à un usage réel.","Botnet reste le point faible (F1 0,93) : une connexion isolée ressemble à une connexion ordinaire.","Infiltration et Heartbleed ne sont pas couverts (seulement 36 et 11 exemples)."],
+journal:"journal de travail ↗",foot:"Données : CIC-IDS2017, Canadian Institute for Cybersecurity",start:"▶ lancer",pause:"❚❚ pause",loading:"chargement des modèles…"},
+en:{title:"Network intrusion detection",
+lead:"A model that watches network connections and recognises normal traffic and six families of attacks, without ever reading the content of the messages. It was trained on a public dataset (CIC-IDS2017) and runs entirely in your browser: nothing is sent to a server.",
+s_f1:"macro-F1 on the test set",s_f1_h:"Overall score from 0 to 1 (1 = perfect), computed family by family then averaged: missing bots counts as much as missing DoS.",
+s_dr:"of attacks detected",s_dr_h:"Out of 10,000 malicious connections, about 9,993 raise an alert.",
+s_far:"false alarms",s_far_h:"Out of 10,000 normal connections, about 12 raise an alert by mistake.",
+s_n:"test connections",s_n_h:"Never seen during training: the model's \"final exam\".",
+s_note:"These numbers come from one lab network recorded in 2017. Don't expect them as-is on another network (see the limits at the bottom of the page).",
+ctx_t:"Why this project?",ctx_s:"Every organisation connected to the Internet, a bank or a government body in particular, sees millions of connections every day. A few of them are attacks. The challenge is to spot them quickly without burying the security team under false alarms.",
+pb_t:"The problem",pb:"Classic tools recognise attacks with \"signatures\": a list of already-known attacks. They miss variants, need constant updates, and see nothing inside encrypted traffic.",
+idea_t:"The idea",idea:"Instead of reading the content, look at how each connection behaves: how long it lasts, how many packets go and come back, their size, their rhythm. An attack often \"looks\" different from a normal connection, and a machine-learning model can learn to recognise it.",
+st1_t:"A connection",st1:"Two machines exchange packets: that is a \"flow\". For example, your browser loading a web page.",
+st2_t:"54 measurements",st2:"The flow is summarised by 54 numbers: duration, number and size of packets each way, delays between them, TCP flags…",
+st3_t:"The model",st3:"The model (XGBoost, hundreds of decision trees) compares these measurements with what it learned from 300,000 examples.",
+st4_t:"The verdict",st4:"It gives a probability for each family. If the probability of an attack is above the chosen threshold, an alert is raised.",
+fam_t:"The 7 families the model can recognise",
+fams:{Benign:"Normal traffic: browsing, e-mail, file transfers…",DoS:"One machine floods a server to make it unavailable.",DDoS:"The same, from many machines at once.",PortScan:"\"Knocking on every door\" of a server to find a way in.",BruteForce:"Trying thousands of passwords (FTP, SSH).",WebAttack:"SQL injection, XSS or password guessing on a website.",Botnet:"An infected machine taking orders from an attacker's server."},
+live_t:"Replay real traffic",live_s:"These are real connections from the test set. Press ▶ start, then click any line to see what the model saw and why it decided. Note: the replay has 60 connections per family, so you will see far more attacks than on a real network, where most traffic is normal.",
+reset:"reset",model:"model",thr:"alert threshold",speed:"speed",m_xgb:"XGBoost (selected model)",m_mlp:"Neural network · PyTorch",
+log_empty:"$ waiting… press ▶ start",insp_empty:"Click a connection in the list to inspect it.",
+c_n:"connections analysed",c_a:"alerts raised",c_acc:"correct",c_e:"mistakes",c_ms:"avg. computing time",
+true_l:"true family",orig:"original label",pred:"model verdict",probas:"probability per family",why:"why? (the measurements that weighed most)",
+why_mlp:"Explanations are computed for XGBoost only. Switch the model to see them.",
+why_note:"Towards \"{c}\" · teal bar = pushes towards this verdict, grey bar = pushes away.",
+score:"attack score",alert:"ALERT",pass:"ok",
+lg_t:"How to read this panel",
+lg1_t:"One line = one connection",lg1:["<b>1</b> time of analysis · <b>2</b> connection number · <b>3</b> protocol (TCP or UDP)","<b>4</b> a few measurements: duration, packets sent, initial TCP window size","<b>5</b> ALERT if the attack score is above the threshold, ok otherwise","<b>6</b> family announced · <b>7</b> model confidence · <b>8</b> ✓ if it is the right family, otherwise ✗ followed by the true one"],
+lg2_t:"The right-hand panel",lg2:["<b>Verdict</b>: what the model concluded, compared with the truth.","<b>Attack score</b>: from 0 (surely normal) to 1 (surely an attack). It is 1 minus the \"Benign\" probability.","<b>Probabilities</b>: the model's confidence for each family; they add up to 100 %.","<b>Why?</b>: the measurements that weighed most (SHAP method). Teal = pushed towards the verdict, grey = pushed against."],
+lg3_t:"The alert threshold",lg3:["The setting a security team chooses depending on its capacity.","<b>Low threshold</b> (left): fewer missed attacks, more false alarms.","<b>High threshold</b> (right): fewer false alarms, but some attacks get through.","On the test set, a threshold of 0.997 gives 1 false alarm per 10,000 normal connections while still detecting 98 % of attacks."],
+craft_t:"Build your own connection",craft_s:"Start from a real connection, then change the 8 measurements the model relies on most. The verdict updates live.",
+start_from:"start from a real",another:"another one",craft_pred:"verdict",base_was:"the original connection was",
+lgc_t:"How to use this tool",lgc1_t:"What it is for",lgc1:"To see how much the verdict depends on each measurement. It is also a way to test the model's robustness: is a small change enough to make an attack look normal?",
+lgc2_t:"An experiment to try",lgc2:"For most families, changing a single measurement almost never changes the verdict: the model combines several clues. Botnet is the exception. Pick a \"Botnet\" connection and move the mean backward packet size or the initial TCP window: for about one in three of the 60 bots in the demo, the verdict flips. It is the model's fragile family.",
+lgc3_t:"The sliders",lgc3:"Each slider covers the values seen in 99 % of the training data, on a logarithmic scale (values range from 0 to several million). The number on the right is the current value.",
+gl_t:"Short glossary",
+gl:[["Flow (connection)","One exchange between two machines, from the first packet to the last."],["Packet","A small piece of data sent over the network. A web page needs dozens of them."],["Forward / backward","\"Forward\": from the machine that opened the connection to the server. \"Backward\": the other way."],["Initial TCP window","How much data a machine accepts at once at the start of a connection. Each system has its own default."],["False alarm (false positive)","A normal connection wrongly flagged as an attack."],["Detection rate","The share of real attacks that raise an alert."],["Macro-F1","A score from 0 to 1 combining precision and detection, computed per family then averaged."],["SHAP","A method that measures how much each measurement contributed to a model decision."],["XGBoost","A model made of hundreds of decision trees built one after the other, each correcting the previous ones."],["ONNX","A standard format for saving a model, which lets it run here in the browser."]],
+about_t:"How it was built, and what it can't do",how_t:"How",lim_t:"Limits (honestly)",
+how:["2.3 million CIC-IDS2017 connections, de-duplicated (82,000 duplicates removed), 15 labels grouped into 7 families.","4 models compared: logistic regression, random forest, XGBoost and a PyTorch neural network. XGBoost wins; logistic regression fails (almost 10 % false alarms).","Automatic tuning (Optuna) brought almost nothing; I kept the tuned model because it is 40 % lighter.","Exported to ONNX (100 % identical predictions) and run here with ONNX Runtime Web."],
+lim:["Recorded on one lab network in 2017. The model relies a lot on the attack tools' default TCP window sizes, which would differ elsewhere.","Random, not chronological, split of the data: scores are optimistic compared to real use.","Botnet is the weak point (F1 0.93): a single connection looks like an ordinary one.","Infiltration and Heartbleed are not covered (only 36 and 11 examples)."],
+journal:"work journal ↗",foot:"Data: CIC-IDS2017, Canadian Institute for Cybersecurity",start:"▶ start",pause:"❚❚ pause",loading:"loading models…"}};
+const FEAT={"Protocol":["protocole","protocol"],"Flow Duration":["durée de la connexion (µs)","connection duration (µs)"],"Total Fwd Packets":["paquets envoyés (aller)","packets sent (forward)"],"Fwd Packets Length Total":["octets envoyés (aller)","bytes sent (forward)"],"Fwd Packet Length Max":["plus gros paquet aller","largest forward packet"],"Fwd Packet Length Min":["plus petit paquet aller","smallest forward packet"],"Fwd Packet Length Mean":["taille moyenne des paquets aller","mean forward packet size"],"Fwd Packet Length Std":["variabilité des paquets aller","forward packet size spread"],"Bwd Packet Length Max":["plus gros paquet retour","largest backward packet"],"Bwd Packet Length Min":["plus petit paquet retour","smallest backward packet"],"Bwd Packet Length Mean":["taille moyenne des paquets retour","mean backward packet size"],"Bwd Packet Length Std":["variabilité des paquets retour","backward packet size spread"],"Flow Bytes/s":["octets par seconde","bytes per second"],"Flow Packets/s":["paquets par seconde","packets per second"],"Flow IAT Mean":["délai moyen entre paquets","mean delay between packets"],"Flow IAT Std":["irrégularité des délais","delay irregularity"],"Flow IAT Max":["plus long silence","longest pause"],"Flow IAT Min":["plus court délai entre paquets","shortest delay between packets"],"Fwd IAT Mean":["délai moyen entre paquets aller","mean forward delay"],"Fwd IAT Std":["irrégularité des délais aller","forward delay irregularity"],"Fwd IAT Min":["plus court délai aller","shortest forward delay"],"Bwd IAT Total":["durée totale des réponses","total backward time"],"Bwd IAT Mean":["délai moyen entre réponses","mean backward delay"],"Bwd IAT Std":["irrégularité des réponses","backward delay irregularity"],"Bwd IAT Max":["plus long silence du serveur","longest server pause"],"Bwd IAT Min":["plus court délai du serveur","shortest server delay"],"Fwd PSH Flags":["drapeaux PSH (aller)","PSH flags (forward)"],"Fwd URG Flags":["drapeaux URG (aller)","URG flags (forward)"],"Fwd Header Length":["taille des en-têtes aller","forward header size"],"Bwd Header Length":["taille des en-têtes retour","backward header size"],"Fwd Packets/s":["paquets aller par seconde","forward packets per second"],"Bwd Packets/s":["paquets retour par seconde","backward packets per second"],"Packet Length Min":["plus petit paquet","smallest packet"],"Packet Length Max":["plus gros paquet","largest packet"],"Packet Length Mean":["taille moyenne des paquets","mean packet size"],"Packet Length Std":["variabilité des tailles","packet size spread"],"Packet Length Variance":["variance des tailles","packet size variance"],"FIN Flag Count":["drapeaux FIN (fin de connexion)","FIN flags (closing)"],"RST Flag Count":["drapeaux RST (connexion coupée)","RST flags (reset)"],"PSH Flag Count":["drapeaux PSH","PSH flags"],"ACK Flag Count":["drapeaux ACK (accusés de réception)","ACK flags"],"URG Flag Count":["drapeaux URG","URG flags"],"Down/Up Ratio":["rapport réception / envoi","download / upload ratio"],"Init Fwd Win Bytes":["fenêtre TCP initiale (aller)","initial TCP window (forward)"],"Init Bwd Win Bytes":["fenêtre TCP initiale (retour)","initial TCP window (backward)"],"Fwd Act Data Packets":["paquets aller avec données","forward packets carrying data"],"Fwd Seg Size Min":["plus petit segment aller","smallest forward segment"],"Active Mean":["durée moyenne d'activité","mean active time"],"Active Std":["irrégularité de l'activité","active time spread"],"Active Max":["plus longue activité","longest active period"],"Active Min":["plus courte activité","shortest active period"],"Idle Mean":["durée moyenne d'inactivité","mean idle time"],"Idle Std":["irrégularité de l'inactivité","idle time spread"],"Idle Min":["plus courte inactivité","shortest idle period"]};
+const fdesc=n=>(FEAT[n]||[n,n])[L==="fr"?0:1];
 const COLORS={Benign:"#94a3b8",DoS:"#2dd4bf",DDoS:"#38bdf8",PortScan:"#fbbf24",BruteForce:"#a78bfa",WebAttack:"#f472b6",Botnet:"#f87171"};
-let L=(navigator.language||"en").startsWith("fr")?"fr":"en";
+let L="fr"; // French by default
 try{L=localStorage.getItem("nids-lang")||L}catch(e){}
 const $=s=>document.querySelector(s);
-const fmtPct=(v,d=1)=>(100*v).toFixed(d)+" %";
+const fmtPct=(v,d=1)=>dec((100*v).toFixed(d))+" %";
 
 function applyLang(){
   document.documentElement.lang=L;
@@ -277,9 +384,14 @@ function applyLang(){
     const v=T[L][el.dataset.i]; if(v===undefined) return;
     if(Array.isArray(v)) el.innerHTML=v.map(x=>"<li>"+x+"</li>").join(""); else el.textContent=v;
   });
+  $("#fams").innerHTML=Object.entries(T[L].fams).map(([c,d])=>`<div class="panel fam" style="border-left-color:${COLORS[c]}"><b style="color:${COLORS[c]}">${c}</b><p>${d}</p></div>`).join("");
+  $("#gl").innerHTML=T[L].gl.map(([k,d])=>`<div><b>${k}</b> : ${d}</div>`).join("");
+  document.querySelectorAll("#sl label").forEach(l=>{const n=l.dataset.n;l.innerHTML=`${n}<small>${fdesc(n)}</small>`});
+  document.title=L==="fr"?"Détection d'intrusion réseau · démo · Ali Koudar Mahamat":"Network intrusion detection · demo · Ali Koudar Mahamat";
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
   $("#play").textContent=timer?T[L].pause:T[L].start;
   if(selected!==null) inspect(selected);
+  renderStats(false);
   renderCraft();
 }
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("nids-lang",L)}catch(e){};applyLang()});
@@ -291,7 +403,7 @@ document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
 
-let META,FLOWS,S={},timer=null,selected=null,history=[],cnt={n:0,a:0,ok:0,e:0,ms:0},cursor=0;
+let META=null,FLOWS,S={},timer=null,selected=null,history=[],cnt={n:0,a:0,ok:0,e:0,ms:0},cursor=0;
 const F=n=>META.features.indexOf(n);
 
 async function init(){
@@ -300,15 +412,18 @@ async function init(){
   [META,FLOWS]=await Promise.all([fetch("assets/meta.json").then(r=>r.json()),fetch("assets/flows.json").then(r=>r.json())]);
   S.xgb=await ort.InferenceSession.create("assets/xgboost.onnx",{executionProviders:["wasm"]});
   S.mlp=await ort.InferenceSession.create("assets/mlp.onnx",{executionProviders:["wasm"]});
-  const m=META.metrics.test.xgboost;
-  countUp("#s-f1",m.macro_f1,v=>v.toFixed(3));countUp("#s-dr",m.detection_rate,v=>fmtPct(v,2));
-  countUp("#s-far",m.false_alarm_rate,v=>fmtPct(v,2));countUp("#s-n",META.metrics.n_test,v=>Math.round(v).toLocaleString("en").replace(/,/g," "));
+  renderStats(true);
   $("#basecls").innerHTML=META.classes.map(c=>`<option>${c}</option>`).join("");
   $("#basecls").value="PortScan";
   buildSliders();pickBase();
   $("#loading").remove();
   applyLang();
 }
+const dec=t=>L==="fr"?String(t).replace(".",","):t;
+function renderStats(anim){if(!META)return;const m=META.metrics.test.xgboost;
+  const set=(sel,v,f)=>anim?countUp(sel,v,f):($(sel).textContent=f(v));
+  set("#s-f1",m.macro_f1,v=>dec(v.toFixed(3)));set("#s-dr",m.detection_rate,v=>dec((100*v).toFixed(2))+" %");
+  set("#s-far",m.false_alarm_rate,v=>dec((100*v).toFixed(2))+" %");set("#s-n",META.metrics.n_test,v=>Math.round(v).toLocaleString("en").replace(/,/g," "));}
 function countUp(sel,target,fmt){const t0=performance.now();const d=1100;
   const f=t=>{const p=Math.min(1,(t-t0)/d);const e=1-Math.pow(1-p,3);$(sel).textContent=fmt(target*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 
@@ -358,7 +473,7 @@ function addRow(r){
 }
 function updateCounters(){
   $("#c-n").textContent=cnt.n;$("#c-a").textContent=cnt.a;$("#c-e").textContent=cnt.e;
-  $("#c-acc").textContent=cnt.n?fmtPct(cnt.ok/cnt.n):"–";$("#c-ms").textContent=cnt.n?(cnt.ms/cnt.n).toFixed(2)+" ms":"–";
+  $("#c-acc").textContent=cnt.n?fmtPct(cnt.ok/cnt.n):"–";$("#c-ms").textContent=cnt.n?dec((cnt.ms/cnt.n).toFixed(2))+" ms":"–";
 }
 function bars(proba,hi){
   return META.classes.map((c,i)=>`<div class="b"><span style="color:${i===hi?COLORS[c]:"#8597a9"}">${c}</span>`+
@@ -370,14 +485,14 @@ function inspect(r){
   const cls=META.classes[r.d.cls],tru=META.classes[r.f.y],ok=r.d.cls===r.f.y;
   let h=`<h3>${T[L].pred}</h3><div class="verdict" style="color:${COLORS[cls]}">${r.d.alert?"⚠ ":""}${cls} <span class="${ok?"ok":"ko"}" style="font-size:13px">${ok?"✓":"✗"}</span></div>`+
    `<div class="kv" style="margin-top:6px"><span>${T[L].true_l}</span><span style="color:${COLORS[tru]}">${tru}</span><span>${T[L].orig}</span><span>${r.f.label}</span>`+
-   `<span>attack score</span><span>${r.d.attack.toFixed(4)}</span></div>`+
+   `<span>${T[L].score}</span><span>${r.d.attack.toFixed(4)}</span></div>`+
    `<h3>${T[L].probas}</h3><div class="bars">${bars(r.proba,r.d.cls)}</div>`;
   if($("#model").value==="xgb"){
     const mx=Math.max(...r.f.shap.map(s=>Math.abs(s[1])),1e-6);
     h+=`<h3>${T[L].why}</h3><div class="why">`+r.f.shap.map(([i,v])=>{const w=50*Math.abs(v)/mx;
-      return `<div class="w"><span class="n" title="${META.features[i]}">${META.features[i]} <small>= ${fmtVal(r.f.x[i])}</small></span>`+
+      return `<div class="w"><span class="n" title="${META.features[i]}">${META.features[i]} <small>= ${fmtVal(r.f.x[i])}</small><span class="fr">${fdesc(META.features[i])}</span></span>`+
       `<div class="dv"><i style="left:${v>=0?50:50-w}%;width:${w}%;background:${v>=0?"var(--accent)":"#64748b"}"></i></div></div>`}).join("")+`</div>`+
-      `<p class="hint" style="margin-top:6px">${L==="fr"?"Contributions vers la classe":"Contributions towards"} « ${META.classes[r.f.p]} » · ${L==="fr"?"turquoise = pousse vers, gris = éloigne":"teal = pushes towards, grey = pushes away"}</p>`;
+      `<p class="hint" style="margin-top:6px">${T[L].why_note.replace("{c}",META.classes[r.f.p])}</p>`;
   } else h+=`<h3>${T[L].why}</h3><p class="hint">${T[L].why_mlp}</p>`;
   $("#insp").innerHTML=h;
 }
@@ -402,7 +517,7 @@ let base=null,cur=null;
 const slog=v=>Math.sign(v)*Math.log1p(Math.abs(v)),sexp=t=>Math.sign(t)*Math.expm1(Math.abs(t));
 function buildSliders(){
   $("#sl").innerHTML=META.editable.map(i=>{const n=META.features[i];const [lo,hi]=META.ranges[n];
-    return `<div class="sl"><label title="${n}">${n}</label><input type="range" data-f="${i}" min="${slog(Math.min(lo,0))}" max="${slog(hi)}" step="0.01"><output></output></div>`}).join("");
+    return `<div class="sl"><label title="${n}" data-n="${n}">${n}<small>${fdesc(n)}</small></label><input type="range" data-f="${i}" min="${slog(Math.min(lo,0))}" max="${slog(hi)}" step="0.01"><output></output></div>`}).join("");
   $("#sl").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{const i=+inp.dataset.f;let v=sexp(+inp.value);
     if(Number.isInteger(base.x[i])||Math.abs(v)>10) v=Math.round(v);cur[i]=v;inp.nextElementSibling.textContent=fmtVal(v);renderCraft()});
 }
